@@ -7,6 +7,8 @@ const dnaReader = require('../utils/dnaReader');
 router.use(bodyParser.json());
 
 router.post('/', async function(req, res) {
+  //body-parser 2 leaves req.body undefined when no JSON body is sent
+  req.body = req.body || {};
   try {
     //validate actual input
     dnaReader.validateInput(req.body['dna']);
