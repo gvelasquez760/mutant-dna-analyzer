@@ -1,7 +1,7 @@
 const Sequelize = require('sequelize');
 const config = require(__dirname + '/config/config.js')[process.env.NODE_ENV];
 const sequelize = new Sequelize(config);
-const dna_landing = sequelize.import ('../models/dna_landing');
+const dna_landing = require('../models/dna_landing')(sequelize, Sequelize.DataTypes);
 const op = Sequelize.Op;
 
 module.exports = {

@@ -12,19 +12,19 @@ stored once in PostgreSQL, and `/stats` returns the mutant/human counts and thei
 
 ## Stack
 
-- Node.js + [Express](https://expressjs.com/)
-- PostgreSQL through [Sequelize](https://sequelize.org/) 5 and `pg` 7
-- [Jest](https://jestjs.io/) + Supertest for tests
+- Node.js 26 (LTS) + [Express](https://expressjs.com/) 5, pnpm
+- PostgreSQL through [Sequelize](https://sequelize.org/) 6 and `pg` 8
+- [Jest](https://jestjs.io/) 30 + Supertest 7 for tests
 
 ## Getting started
 
-Prerequisites: Node 12 (the pinned `pg@7` does not connect on Node 14 or later) and a PostgreSQL
+Prerequisites: Node 26 (see `.nvmrc`), pnpm and a PostgreSQL
 database with a `dna_landing` table (the test suite creates it, dropping any existing data).
 
 ```bash
-npm install
+pnpm install
 NODE_ENV=production DATABASE_HOSTNAME=localhost DATABASE_NAME=dna \
-DATABASE_USERNAME=postgres DATABASE_PASSWORD=postgres npm start   # http://localhost:5000
+DATABASE_USERNAME=postgres DATABASE_PASSWORD=postgres pnpm start   # http://localhost:5000
 ```
 
 Environment variables:
@@ -51,9 +51,9 @@ curl http://localhost:5000/stats
 
 | Script | What it does |
 |---|---|
-| `npm start` | Start the API |
-| `npm run dev` | Start with nodemon (not a dependency; install it globally) |
-| `npm test` | Jest with coverage |
+| `pnpm start` | Start the API |
+| `pnpm dev` | Start with nodemon (not a dependency; install it globally) |
+| `pnpm test` | Jest with coverage |
 
 ## Status
 
