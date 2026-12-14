@@ -32,8 +32,16 @@ Environment variables:
 | Variable | Purpose | Default |
 |---|---|---|
 | `NODE_PORT` | HTTP port | `5000` |
-| `NODE_ENV` | Picks the config in `src/database/config/config.js` (`production` reads the `DATABASE_*` variables) | — |
-| `DATABASE_HOSTNAME`, `DATABASE_NAME`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` | PostgreSQL connection | — |
+| `NODE_ENV` | Picks the config in `src/database/config/config.js`: `dev`, `test` or `production` | — (`test` under Jest) |
+| `DATABASE_HOSTNAME` | PostgreSQL host | `localhost` in `dev` and `test` |
+| `DATABASE_NAME` | Database name | `dna` in `dev` and `test` |
+| `DATABASE_USERNAME` | Database user | `postgres` in `dev` and `test` |
+| `DATABASE_PASSWORD` | Database password | `postgres` in `dev` and `test` |
+
+`production` has no defaults: set the four `DATABASE_*` variables.
+
+`pnpm test` drops and recreates the `dna_landing` table in the database these variables point to, so
+never run it with the variables of a database you want to keep.
 
 Try it:
 
@@ -57,8 +65,7 @@ curl http://localhost:5000/stats
 
 ## Status
 
-Unmaintained; kept as a code sample. The `dev` and `test` configs point to a hosted database that
-no longer exists, so use `NODE_ENV=production` with your own database.
+Unmaintained; kept as a code sample.
 
 ## License
 

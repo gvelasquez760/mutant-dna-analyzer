@@ -1,25 +1,24 @@
+const { DATABASE_USERNAME, DATABASE_PASSWORD, DATABASE_NAME, DATABASE_HOSTNAME } = process.env;
+
+//dev and test use a local PostgreSQL unless the variables say otherwise:
+//the test suite drops and recreates its table, so it must never default to a remote database
+const local = {
+  username: DATABASE_USERNAME || 'postgres',
+  password: DATABASE_PASSWORD || 'postgres',
+  database: DATABASE_NAME || 'dna',
+  host: DATABASE_HOSTNAME || 'localhost',
+  dialect: 'postgres',
+  logging: true
+};
+
 module.exports = {
-  test: {
-    username: "nziypkvl",
-    password: "jJSDu6lfoLjhi7zUIWMzhxgrodR_KSD_",
-    database: "nziypkvl",
-    host: "rajje.db.elephantsql.com",
-    dialect: 'postgres',
-    logging: true
-  },
-  dev: {
-    username: "nziypkvl",
-    password: "jJSDu6lfoLjhi7zUIWMzhxgrodR_KSD_",
-    database: "nziypkvl",
-    host: "rajje.db.elephantsql.com",
-    dialect: 'postgres',
-    logging: true
-  },
+  test: local,
+  dev: local,
   production: {
-    username: process.env.DATABASE_USERNAME,
-    password: process.env.DATABASE_PASSWORD,
-    database: process.env.DATABASE_NAME,
-    host: process.env.DATABASE_HOSTNAME,
+    username: DATABASE_USERNAME,
+    password: DATABASE_PASSWORD,
+    database: DATABASE_NAME,
+    host: DATABASE_HOSTNAME,
     dialect: 'postgres',
     logging: false
   }
