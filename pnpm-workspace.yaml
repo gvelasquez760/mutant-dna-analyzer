@@ -1,3 +1,12 @@
 # @parcel/watcher (pulled in by jest) ships prebuilt binaries; its install script is not needed.
 allowBuilds:
   "@parcel/watcher": false
+
+# Security fixes that the latest sequelize and jest do not allow in their version ranges yet.
+overrides:
+  # Remove when sequelize depends on uuid 11.1.1 or later. Stay on 11: uuid 12 drops CommonJS.
+  "sequelize>uuid": ^11.1.1
+  # Development only. Remove both when jest depends on glob 14.0.6 or later
+  # and no longer brings glob 10 through test-exclude 7.
+  glob: ^14.0.6
+  minimatch: ^11.0.8
